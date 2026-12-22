@@ -35,9 +35,9 @@
 <main>
   <a class="back" href="/">&larr; Mello Vibes Games</a>
   <h1>Privacy Policy</h1>
-  <p class="meta">Effective November 5, 2026</p>
+  <p class="meta">Effective December 22, 2026</p>
 
-  <div class="summary"><p><strong>Short version:</strong> our games on the App Store and Google Play have no accounts and save your progress only on your phone. They offer optional rewarded video ads from Google AdMob, which can use your device's advertising identifier, and a one-time "Remove Ads" purchase handled by Apple or Google. We never receive your name, email or payment details.</p></div>
+  <div class="summary"><p><strong>Short version:</strong> our games on the App Store and Google Play have no accounts and save your progress only on your phone. They offer optional rewarded video ads from Google AdMob, which can use your device's advertising identifier, and a one-time "Remove Ads" purchase handled by Apple or Google. ORBIT DEPOT on iPhone also sends anonymous play statistics to Google Analytics for Firebase, so we can see how the game is played and improve it. We never receive your name, email or payment details.</p></div>
 
   <h2>Which apps this covers</h2>
   <p>This policy covers the Mello Vibes Games apps published on the App Store and Google Play:</p>
@@ -71,12 +71,22 @@
   <p>Each game offers a one-time "Remove Ads" purchase that grants rewards without watching a video. Payment is handled entirely by Apple or Google Play; we never see your card or payment details. The store tells the app whether the purchase was made, so it can be restored if you reinstall the game.</p>
   <p><strong>RevenueCat:</strong> some of our iPhone games, including Milky Space Diner, use <a href="https://www.revenuecat.com/privacy">RevenueCat</a> to confirm and restore that purchase. RevenueCat receives an anonymous ID created by the app, your purchase history in that app, and device information such as the app version and language. It also receives reports of ad revenue from AdMob, so that we can see ad and purchase income together. It doesn't receive your name or payment details.</p>
 
+  <h2>Analytics (Google Analytics for Firebase)</h2>
+  <p>ORBIT DEPOT on iPhone, from version 1.1, uses <a href="https://firebase.google.com/support/privacy">Google Analytics for Firebase</a>. It shows us how the game is played: where new players get stuck, which features get used, and whether an update made the game better. If another of our games adds it, this page will say so first. Google's software in the app collects:</p>
+  <ul>
+    <li>an app-instance ID, a random identifier created when the game is installed, and Apple's identifier for vendor (IDFV), which only our own games on your phone can see. Neither is your name or an account, and the analytics software in the game doesn't read your advertising identifier;</li>
+    <li>general device information (model, operating system, language, app version) and your general location (country, region and city), worked out from a masked IP address. The game never uses your phone's location services;</li>
+    <li>play events: first open and play sessions, training steps, quests, daily rewards and missions, unlocks, new depots, and taps on the video and NO ADS buttons;</li>
+    <li>in-app purchase events (which product, and its price) as reported by the App Store, and ad events from AdMob (that a rewarded video was shown, and what it earned).</li>
+  </ul>
+  <p>We use this only to understand and improve the game. We have switched off the use of analytics data for personalized advertising, and we can't link it to your name or email, because the games have no accounts. Google processes the data for us under the <a href="https://firebase.google.com/terms/analytics">Google Analytics for Firebase terms</a> and the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>, and deletes play events automatically after at most 14 months. Uninstalling the game removes the app-instance ID from your phone; installing it again creates a new one.</p>
+
   <h2>What stays on your device</h2>
-  <p>Each game saves your progress on your phone so you can pick up where you left off: best scores, unlocked items, in-game currency, the daily reward or challenge streak, whether you own Remove Ads, and settings such as sound and vibration. The game doesn't send this to us or to any service, apart from the purchase records described above, though your phone's own backups may include it. Uninstalling the app deletes it from the phone.</p>
+  <p>Each game saves your progress on your phone so you can pick up where you left off: best scores, unlocked items, in-game currency, the daily reward or challenge streak, whether you own Remove Ads, and settings such as sound and vibration. The game doesn't send your saved progress to us or to any service, though your phone's own backups may include it. Only the purchase records and, in games that use analytics, the play events described above leave the phone. Uninstalling the app deletes it from the phone.</p>
 
   <h2>Permissions</h2>
   <ul>
-    <li><strong>Internet and network state</strong>: used by Google AdMob to load ads, and by the store and RevenueCat for purchases.</li>
+    <li><strong>Internet and network state</strong>: used by Google AdMob to load ads, by the store and RevenueCat for purchases, and by Google Analytics for Firebase in games that use it.</li>
     <li><strong>Advertising identifier</strong> (IDFA on iPhone, <code>AD_ID</code> on Android): used by Google AdMob, as described above.</li>
     <li><strong>Billing</strong>: lets Apple or Google Play process the Remove Ads purchase.</li>
     <li><strong>Notifications</strong>: some games ask after your first daily reward. Reminders are scheduled on your phone and nothing is sent to a server. You can turn them off in your phone's Settings.</li>
@@ -97,7 +107,7 @@
   <p>If we change what the apps collect, we will update this page, and each app's App Privacy and Data safety answers, before that version is released.</p>
 
   <h2>Contact and deleting data</h2>
-  <p>Questions about privacy, or requests to delete data: use the support link or developer contact shown on the game's App Store or Google Play listing. We hold no account or progress data for you, so we can pass deletion requests for purchase records on to RevenueCat.</p>
+  <p>Questions about privacy, or requests to delete data: use the support link or developer contact shown on the game's App Store or Google Play listing. We hold no account or progress data for you, so we can pass deletion requests for purchase records on to RevenueCat. Analytics data isn't linked to your name or any account; uninstalling the game resets its analytics identifier, and you can contact us to ask for the data to be deleted.</p>
 </main>
 </body>
 </html>
