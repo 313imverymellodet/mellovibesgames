@@ -8,6 +8,8 @@
  * @property {string} name
  * @property {string} genre
  * @property {string} url           live game
+ * @property {string} [ios]         App Store id, once the iPhone version is out
+ * @property {boolean} [repo]       false when the source is not public (hides the GitHub links)
  * @property {string} accent        brand color (buttons, glows)
  * @property {string} ink           text color that reads on the accent
  * @property {string} bg            the game's own background color
@@ -26,6 +28,121 @@
 
 /** @type {Game[]} */
 export const GAMES = [
+  // ---------------------------------------------------------------- new in December
+  {
+    id: "jumpshop",
+    name: "Jump Shop",
+    genre: "Idle garage tycoon",
+    url: "https://jumpshop.vercel.app",
+    ios: "6850488758", repo: false,
+    accent: "#ff9a3c", ink: "#241000", bg: "#131724",
+    pitch: "Run the only garage in town where every repair ends with a jump. Bolt on the parts, hit nitro and send each car off the ramp.",
+    hook: { name: "Nitro", text: "Tap NITRO while the needle is in the green for a PERFECT launch, then tap again in mid-air to backflip. Finish the flip before you land." },
+    badge: "New",
+    word: "Launch",
+    tags: ["Stunt ramp", "48 cars to collect", "Leaderboards"],
+    filters: ["phone", "chill"],
+    players: "1",
+    stage: {
+      screen: { kind: "phone", src: "/shots/jumpshop-portrait.webp", w: 600, h: 1067 },
+      cast: [
+        { src: "/cast/jump-muscle-air.webp", x: 65, y: 14, h: 17, depth: 1.4, r: 4 },
+        { src: "/cast/jump-taxi-34.webp", x: 66, y: 62, h: 26, depth: 1.1, r: 4 },
+        { src: "/cast/jump-police-34.webp", x: 2, y: 56, h: 27, depth: 0.8, r: -4 },
+      ],
+    },
+    howTo: [
+      "Grab parts from the racks and carry the stack to the cars waiting in your bays.",
+      "Each fixed car heads for the ramp. Tap NITRO while the needle is in the green for a PERFECT launch.",
+      "Tap again in mid-air to backflip. Longer jumps earn bigger tips, and back-to-back launches build a streak.",
+      "Spend cash on new bays, racks, ramps and staff, then move across town to the next garage.",
+    ],
+    controls: {
+      cols: ["Action", "Keyboard", "Touch"],
+      rows: [
+        ["Move", "WASD / arrows", "Drag anywhere"],
+        ["Nitro & backflip", "Space", "NITRO button"],
+        ["Racks, bays, cash", "Stand on them", "Stand on them"],
+      ],
+    },
+    modes: ["3 locations", "48 cars & paint jobs", "Daily missions", "Streaks & VIP cars", "Offline earnings"],
+  },
+  {
+    id: "mendwell",
+    name: "Mendwell",
+    genre: "Cozy repair shop",
+    url: "https://mendwell-peach.vercel.app",
+    ios: "6849727998", repo: false,
+    accent: "#e0a246", ink: "#2b211d", bg: "#2b211d",
+    pitch: "Reopen the repair shop on Mend Lane. Scrub, patch and polish what the neighbours bring in, then hand it back. Repairs can’t go wrong.",
+    hook: { name: "Your mark", text: "Finish each repair by drawing along the break: a gold seam, a running stitch or a patch. People notice which one you chose." },
+    badge: "New",
+    word: "Mend",
+    tags: ["Mend by hand", "Six neighbours", "No timers to beat"],
+    filters: ["phone", "chill"],
+    players: "1",
+    stage: {
+      screen: { kind: "phone", src: "/shots/mendwell-portrait.webp", w: 600, h: 1304 },
+      cast: [
+        { src: "/cast/mend-kite.webp", x: 70, y: 6, h: 38, depth: 1.4, r: 8 },
+        { src: "/cast/mend-toy-boat.webp", x: 6, y: 46, h: 40, depth: 1.1, r: -4 },
+        { src: "/cast/mend-teapot.webp", x: 74, y: 62, h: 28, depth: 0.8, r: 4 },
+      ],
+    },
+    howTo: [
+      "Take in a request from the board. Oma, Juniper and Bea are first through the door.",
+      "Work through each step on the bench: scrub it clean, fit the new part, tie it off.",
+      "Make missing parts yourself. Plane planks at the Workbench and spin twine at the Loom.",
+      "Draw your mark along the break and hand it back. The yard keeps gathering materials while you’re away.",
+    ],
+    controls: {
+      cols: ["Action", "Mouse / keys", "Touch"],
+      rows: [
+        ["Mend", "Click, drag or hold", "Tap, drag or hold"],
+        ["Menus", "Click, or arrows and Enter", "Tap"],
+      ],
+    },
+    modes: ["Story with six neighbours", "Workbench, Loom & Kiln", "Apprentices", "Three text sizes", "Reduced motion"],
+  },
+  {
+    id: "rigged",
+    name: "Rigged Blocks",
+    genre: "Block puzzle",
+    url: "https://rigged-blocks.vercel.app",
+    repo: false,
+    accent: "#ffc93c", ink: "#241a38", bg: "#241a38",
+    pitch: "Mr. Fix picks nasty pieces on purpose, but every hand he deals can be survived. Find the way out.",
+    hook: { name: "Ways out", text: "The bulbs around the board show how many ways out are left. When the last one goes dark, he wins. Then he shows you what you missed." },
+    badge: "New",
+    word: "Outwit",
+    tags: ["Every hand survivable", "Daily game", "Dare a friend"],
+    filters: ["phone"],
+    players: "1",
+    stage: {
+      screen: { kind: "phone", src: "/shots/rigged-portrait.webp", w: 600, h: 1298 },
+      cast: [
+        { orb: "#f0503c", x: 10, y: 12, h: 11, depth: 1.5 },
+        { orb: "#1fb5a3", x: 80, y: 66, h: 12, depth: 1.2 },
+        { orb: "#ff8fb1", x: 84, y: 10, h: 7, depth: 0.7 },
+        { orb: "#7c9bff", x: 14, y: 72, h: 6, depth: 1.8 },
+      ],
+    },
+    howTo: [
+      "You get three pieces at a time. Place all three on the 8 by 8 board to survive the hand.",
+      "Fill a row or a column to clear it and make room.",
+      "Watch the bulbs. Each lit one is a way out, and a careless move puts them out fast.",
+      "Stuck? Bribe Mr. Fix for a softer hand, twice a game. Lose, and you can dare a friend with the hand that beat you.",
+    ],
+    controls: {
+      cols: ["Action", "Mouse / keys", "Touch"],
+      rows: [
+        ["Pick up a piece", "Drag it, or press 1, 2 or 3", "Drag it"],
+        ["Place it", "Let go, or arrows and Enter", "Let go"],
+        ["Put it back", "Esc", "Let go off the board"],
+      ],
+    },
+    modes: ["Endless", "Daily (same start for everyone)", "Dare links", "Replay the hand that beat you"],
+  },
   // ---------------------------------------------------------------- new in October
   {
     id: "bannerfall",
@@ -182,6 +299,7 @@ export const GAMES = [
     name: "Orbit Depot",
     genre: "Idle warehouse tycoon",
     url: "https://orbitdepot.vercel.app",
+    ios: "6848456851",
     accent: "#5aa9ff", ink: "#03122a", bg: "#070b18",
     pitch: "Run a fulfillment floor on a space station: receive cargo, rack it, pick orders, pack, sort and ship across the galaxy.",
     hook: { name: "Seven Stations", text: "One loop from dock to dock: receive, store, restock, pick, pack, sort and ship. Hire bots and crew to run each station while you grow the depot." },
@@ -471,8 +589,9 @@ export const FIGHTERS = [
   { id: "duck", name: "Quackers", event: "Spooktober", cls: "Light", color: "#ffd23f", weight: 84, speed: 104, jump: 112, grav: 6 },
 ];
 
-// Brotli-compressed WebGL build size per game (sum of dist/Build/*), in bytes.
+// Brotli-compressed build size per game (sum of dist/Build/*; for Rigged Blocks, its page, styles and scripts), in bytes.
 export const BUILD_BYTES = {
+  jumpshop: 12958721, mendwell: 24583946, rigged: 32447,
   bannerfall: 7161575, kartchaos: 5572574, obbyrush: 6825464, snackmerge: 5705992, orbitdepot: 5937643,
   bonkbrawl: 6713321, cityrush: 5978748, orderup: 5813073,
   orbyt: 5194868, graveshift: 6398057, spacediner: 5753457,

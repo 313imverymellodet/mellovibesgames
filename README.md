@@ -4,6 +4,9 @@ The home for all the Mello Vibes browser games. It's a single-page showcase with
 
 | Game | Live | Source |
 |---|---|---|
+| Jump Shop | https://jumpshop.vercel.app | private |
+| Mendwell | https://mendwell-peach.vercel.app | private |
+| Rigged Blocks | https://rigged-blocks.vercel.app | private |
 | Bannerfall | https://bannerfall-lac.vercel.app | [bannerfall](https://github.com/313imverymellodet/bannerfall) |
 | Kart Chaos | https://kartchaos.vercel.app | [kartchaos](https://github.com/313imverymellodet/kartchaos) |
 | Obby Rush | https://obbyrush.vercel.app | [obbyrush](https://github.com/313imverymellodet/obbyrush) |
@@ -69,7 +72,9 @@ npx serve public          # or: python3 -m http.server -d public
    node tools/build-assets.mjs ..   # the folder that holds the game repos
    ```
    That writes `games/<id>/cover.webp` and `icon.webp`, plus any screenshots and renders the hero slide uses. It needs Playwright, which it uses as the image encoder.
-3. Give it a `hook` (its signature mechanic) and, while it's fresh, `badge: "New"`. New games appear in the What's new section and get a NEW badge; any other badge text (like `"Spooktober"`) shows as an event badge.
+   (Jump Shop, Mendwell and Rigged Blocks live elsewhere, so their art was exported by hand and is not in that script.)
+3. Set `ios` to its App Store id once the iPhone version is out, and `repo: false` if the source is private.
+4. Give it a `hook` (its signature mechanic) and, while it's fresh, `badge: "New"`. New games appear in the What's new section and get a NEW badge; any other badge text (like `"Spooktober"`) shows as an event badge.
 
 Every count on the page (the "Ten games" headline, the hero stats, "Four new games", the biggest build size) is computed from `data.js`, so there's nothing else to update. Add the build size to `BUILD_BYTES` (the sum of the game's `dist/Build/*` files), and add the game's cover to `art/og.html` if you re-render the share card.
 

@@ -11,6 +11,9 @@ const store = {
   set(k, v) { try { localStorage.setItem(k, v); } catch {} },
 };
 const REPO = (id) => `https://github.com/313imverymellodet/${id}`;
+// ct= names the campaign in App Store Connect > Analytics.
+const STORE = (g) => `https://apps.apple.com/app/apple-store/id${g.ios}?pt=129691761&ct=web_hub&mt=8`;
+const mb = (b) => (b < 1e5 ? `${Math.round(b / 1e3)} KB` : `${(b / 1e6).toFixed(1)} MB`);
 const ARROW = '<span aria-hidden="true">→</span>';
 
 /** Runs `onChange(visible)` whenever `el` enters or leaves the viewport. */
@@ -283,6 +286,7 @@ const cab = (() => {
             <a class="btn btn-primary btn-sm" href="${g.url}" data-game="${g.id}" style="--on:${g.ink}">Play<span class="sr-only"> ${esc(g.name)}</span> ${ARROW}</a>
             <button class="btn btn-ghost btn-sm" type="button" data-sheet="${g.id}">How to play<span class="sr-only">: ${esc(g.name)}</span></button>
           </div>
+          ${g.ios ? `<a class="ios-link" href="${STORE(g)}" rel="noopener">Get it on iPhone<span class="sr-only">: ${esc(g.name)} on the App Store</span></a>` : ""}
           <span class="players">${PEOPLE}${g.players}<span class="sr-only"> players</span></span>
         </div>
       </article>
@@ -364,7 +368,8 @@ const cab = (() => {
         <section><h3>Modes &amp; features</h3><ul class="tags">${g.modes.map((m) => `<li>${esc(m)}</li>`).join("")}</ul></section>
         <div class="sheet-acts">
           <a class="btn btn-primary" href="${g.url}" data-game="${g.id}" style="--c:${g.accent};--on:${g.ink}">Play ${esc(g.name)} ${ARROW}</a>
-          <a class="btn btn-ghost" href="${REPO(g.id)}" rel="noopener">View source on GitHub</a>
+          ${g.ios ? `<a class="btn btn-ghost" href="${STORE(g)}" rel="noopener">Get it on iPhone</a>` : ""}
+          ${g.repo === false ? "" : `<a class="btn btn-ghost" href="${REPO(g.id)}" rel="noopener">View source on GitHub</a>`}
         </div>
       </div>`;
     sheet.showModal();
@@ -624,13 +629,13 @@ const cab = (() => {
 // ---------------------------------------------------------------- under the hood: sizes, rooms
 {
   const max = Math.max(...Object.values(BUILD_BYTES));
-  $("#size-max").textContent = `${(max / 1e6).toFixed(1)} MB`;
+  $("#size-max").textContent = mb(max);
   $("#size-bars").innerHTML = GAMES.map((g, i) => {
     const b = BUILD_BYTES[g.id];
     return `<li style="--c:${g.accent}">
       <span class="nm"><img src="/games/${g.id}/icon.webp" alt="" width="20" height="20" loading="lazy">${esc(g.name)}</span>
       <span class="track"><i style="--v:${((b / max) * 100).toFixed(1)}%;--d:${i * 0.08}s"></i></span>
-      <span class="val">${(b / 1e6).toFixed(1)} MB</span>
+      <span class="val">${mb(b)}</span>
     </li>`;
   }).join("");
 
@@ -653,7 +658,7 @@ const cab = (() => {
 $("#dock").innerHTML = GAMES.map((g) =>
   `<li><a href="${g.url}" data-game="${g.id}"><img src="/games/${g.id}/icon.webp" alt="" width="84" height="84" loading="lazy"><span>${esc(g.name)}</span></a></li>`).join("");
 $("#foot-play").innerHTML = GAMES.map((g) => `<li><a href="${g.url}" data-game="${g.id}">${esc(g.name)}</a></li>`).join("");
-$("#foot-src").innerHTML = GAMES.map((g) => `<li><a href="${REPO(g.id)}" rel="noopener">${esc(g.id)}</a></li>`).join("");
+$("#foot-src").innerHTML = GAMES.filter((g) => g.repo !== false).map((g) => `<li><a href="${REPO(g.id)}" rel="noopener">${esc(g.id)}</a></li>`).join("");
 
 // ---------------------------------------------------------------- scroll reveal + count-up
 {
