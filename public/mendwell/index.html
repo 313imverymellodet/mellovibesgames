@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mendwell: Cozy Repair Shop · Free on iPhone</title>
+<meta name="description" content="A cozy repair shop game. Patch, polish and hand things back to the people of a little harbour town. Free to start on iPhone, with no adverts and no energy.">
+<meta name="theme-color" content="#F4EADB">
+<meta property="og:title" content="Mendwell: Cozy Repair Shop">
+<meta property="og:description" content="Mend a toy boat that sank. Free to start on iPhone, with no adverts.">
+<meta property="og:image" content="/mendwell/img/juniper.jpg">
+<meta name="apple-itunes-app" content="app-id=6849727998">
+<link rel="icon" href="/mendwell/img/icon.png">
+<link rel="apple-touch-icon" href="/mendwell/img/icon.png">
+<style>
+  :root { --paper:#F4EADB; --ink:#2B211D; --ink-soft:#66574B; --lamplight:#E0A246; --madder:#9F422B; --ochre-tint:#F2DFB4; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; background:var(--paper); color:var(--ink);
+    font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; }
+  main { max-width: 980px; margin: 0 auto; padding: 24px 20px 48px; }
+  header { display:flex; align-items:center; gap:14px; }
+  header img.icon { width:64px; height:64px; border-radius:15px; box-shadow:0 2px 8px rgba(43,33,29,.18); }
+  header img.word { height:44px; width:auto; }
+  .hero { display:grid; grid-template-columns: 1fr; gap:28px; margin-top:28px; align-items:center; }
+  @media (min-width: 820px) { .hero { grid-template-columns: 1.1fr .9fr; } }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(30px, 6vw, 46px); line-height:1.1; margin:0 0 14px; letter-spacing:-.5px; }
+  p.lede { font-size: 19px; color: var(--ink-soft); margin: 0 0 22px; }
+  ul.facts { list-style:none; padding:0; margin:0 0 26px; }
+  ul.facts li { padding: 6px 0 6px 28px; position:relative; }
+  ul.facts li::before { content:""; position:absolute; left:4px; top:14px; width:12px; height:12px; border-radius:50%; background:var(--lamplight); }
+  a.store { display:inline-block; background:var(--ink); color:var(--paper); text-decoration:none; font-weight:600;
+    font-size:19px; padding:16px 28px; border-radius:14px; }
+  a.store:active { transform: translateY(1px); }
+  .price { display:block; margin-top:10px; font-size:15px; color:var(--ink-soft); }
+  .video { justify-self:center; width: min(340px, 82vw); aspect-ratio: 9/16; border-radius:22px; overflow:hidden;
+    background:#3a2e29; box-shadow:0 10px 30px rgba(43,33,29,.25); }
+  .video video { width:100%; height:100%; object-fit:cover; display:block; }
+  h2 { font-family: Georgia, "Times New Roman", serif; font-size: 26px; margin: 54px 0 16px; }
+  .shots { display:grid; grid-template-columns: 1fr; gap:16px; }
+  @media (min-width: 700px) { .shots { grid-template-columns: 1fr 1fr; } }
+  figure { margin:0; }
+  figure img { width:100%; height:auto; display:block; border-radius:12px; border:3px solid #fff; box-shadow:0 3px 12px rgba(43,33,29,.15); }
+  figcaption { font-size:15px; color:var(--ink-soft); padding:8px 2px 0; }
+  .cta-bottom { text-align:center; margin-top:52px; padding:32px 20px; background:var(--ochre-tint); border-radius:18px; }
+  footer { margin-top:40px; font-size:14px; color:var(--ink-soft); text-align:center; }
+  footer a { color: var(--ink-soft); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img class="icon" src="/mendwell/img/icon.png" alt="Mendwell app icon" width="64" height="64">
+    <img class="word" src="/mendwell/img/wordmark.png" alt="Mendwell">
+  </header>
+
+  <section class="hero">
+    <div>
+      <h1>Mend a toy boat that sank.</h1>
+      <p class="lede">Mendwell is a cozy repair shop on a little harbour. Townsfolk bring you the things they love. You patch them, polish them and hand them back.</p>
+      <ul class="facts">
+        <li>Repairs can't go wrong, and requests never expire.</li>
+        <li>No adverts and no energy timers.</li>
+        <li>Every mend keeps its mark.</li>
+      </ul>
+      <a class="store js-store" href="https://apps.apple.com/app/apple-store/id6849727998?pt=129691761&ct=landing&mt=8">Download on the App Store</a>
+      <span class="price">Free to start on iPhone. The opening is free; the rest of the game is $4.99.</span>
+    </div>
+    <div class="video">
+      <video src="/mendwell/img/boat.mp4" poster="/mendwell/img/boat_poster.jpg" autoplay muted loop playsinline preload="metadata"
+        aria-label="Gameplay: repairing Juniper's toy boat"></video>
+    </div>
+  </section>
+
+  <h2>From the shop</h2>
+  <div class="shots">
+    <figure><img src="/mendwell/img/workshop.jpg" alt="The workshop on its first morning" loading="lazy"><figcaption>The workshop, first morning.</figcaption></figure>
+    <figure><img src="/mendwell/img/juniper.jpg" alt="Juniper's thank-you note after the boat is mended" loading="lazy"><figcaption>Juniper writes back once her boat floats again.</figcaption></figure>
+    <figure><img src="/mendwell/img/mark.jpg" alt="Choosing the mark for a mend: gold, stitch or patch" loading="lazy"><figcaption>Choose how each mend is marked.</figcaption></figure>
+    <figure><img src="/mendwell/img/oma.jpg" alt="A letter from Oma in the morning post" loading="lazy"><figcaption>The morning post brings letters from the people you helped.</figcaption></figure>
+  </div>
+
+  <div class="cta-bottom">
+    <a class="store js-store" href="https://apps.apple.com/app/apple-store/id6849727998?pt=129691761&ct=landing&mt=8">Download on the App Store</a>
+    <span class="price">iPhone · Free to start · No adverts</span>
+  </div>
+
+  <footer>
+    All images and video are real captures from the game.<br>
+    <a href="https://mendwell-peach.vercel.app/support">Support</a> · <a href="https://mendwell-peach.vercel.app/privacy">Privacy</a>
+  </footer>
+</main>
+<script>
+  // Pass the ad's campaign tag (?ct=meta_mendwell_a) through to the App Store link so installs can be told apart.
+  (function () {
+    var ct = new URLSearchParams(location.search).get('ct');
+    if (!ct || !/^[A-Za-z0-9_-]{1,40}$/.test(ct)) return;
+    document.querySelectorAll('a.js-store').forEach(function (a) {
+      var u = new URL(a.href); u.searchParams.set('ct', ct); a.href = u.toString();
+    });
+  })();
+</script>
+</body>
+</html>
