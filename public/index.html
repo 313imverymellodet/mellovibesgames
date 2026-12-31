@@ -43,6 +43,7 @@
       <ul class="nav-links">
         <li><a href="#new">What's new</a></li>
         <li><a href="#games">Games</a></li>
+        <li><a href="#iphone">On iPhone</a></li>
         <li><a href="#roster">Roster</a></li>
         <li><a href="#try">Try ORBYT</a></li>
         <li><a href="#tech">Under the hood</a></li>
@@ -63,6 +64,7 @@
       <ul class="menu-links">
         <li><a href="#new">What's new</a></li>
         <li><a href="#games">Games</a></li>
+        <li><a href="#iphone">On iPhone</a></li>
         <li><a href="#roster">Roster</a></li>
         <li><a href="#try">Try ORBYT</a></li>
         <li><a href="#tech">Under the hood</a></li>
@@ -90,7 +92,7 @@
     </div>
 
     <!-- Attract mode: cycles through the games like an arcade cabinet -->
-    <div class="cab" id="cab" aria-roledescription="carousel" aria-label="Featured games">
+    <div class="cab" id="cab" data-place="hub_hero" aria-roledescription="carousel" aria-label="Featured games">
       <div class="cab-stage" id="cab-stage"></div>
       <div class="cab-info" id="cab-info"></div>
       <div class="cab-rail">
@@ -115,7 +117,7 @@
   </div>
 
   <!-- ============ WHAT'S NEW ============ -->
-  <section class="section wrap news" id="new" aria-labelledby="new-title">
+  <section class="section wrap news" id="new" data-place="hub_new" aria-labelledby="new-title">
     <div class="section-head">
       <div>
         <p class="eyebrow">Latest releases</p>
@@ -136,8 +138,20 @@
     </aside>
   </section>
 
+  <!-- ============ ON IPHONE ============ -->
+  <section class="section wrap" id="iphone" aria-labelledby="iphone-title" data-place="hub_iphone">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">On the App Store</p>
+        <h2 id="iphone-title" class="display h2">Take one with you.</h2>
+      </div>
+      <p class="section-sub">These are made for your phone. All of them are free to start.</p>
+    </div>
+    <ul class="apps" id="apps"></ul>
+  </section>
+
   <!-- ============ LINEUP ============ -->
-  <section class="section wrap" id="games" aria-labelledby="games-title">
+  <section class="section wrap" id="games" data-place="hub_lineup" aria-labelledby="games-title">
     <div class="section-head">
       <div>
         <p class="eyebrow">The lineup</p>
@@ -270,7 +284,8 @@
   <!-- ============ CLOSER ============ -->
   <section class="closer wrap" aria-labelledby="closer-title">
     <h2 id="closer-title" class="display h2">Your next favorite game is <span class="accent-line">one tap away.</span></h2>
-    <ul class="dock" id="dock"></ul>
+    <ul class="dock" id="dock" data-place="hub_dock"></ul>
+    <p class="drop-line" data-place="hub_closer">I also write The Weekly Drop: five gaming stories in five minutes, once a week. <a id="drop-link" href="https://www.thegamerscene.news/subscribe">Get it free</a></p>
   </section>
 </main>
 
@@ -300,8 +315,9 @@
   <p class="wrap foot-copy">© <span id="year">2026</span> Mello Vibes Games · <a href="/privacy">Privacy</a></p>
 </footer>
 
-<dialog class="sheet" id="sheet" aria-labelledby="sheet-title"></dialog>
+<dialog class="sheet" id="sheet" data-place="hub_sheet" aria-labelledby="sheet-title"></dialog>
 
+<script src="/js/funnel.js"></script>
 <script type="module" src="/js/main.js"></script>
 </body>
 </html>

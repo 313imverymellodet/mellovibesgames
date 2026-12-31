@@ -1,4 +1,5 @@
 import { GAMES, FILTERS, FIGHTERS, BUILD_BYTES, gameById } from "./data.js";
+import { APPS, icon, storeUrl, dropUrl } from "./apps.js";
 import { Orbyt } from "./orbyt.js";
 
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -34,6 +35,13 @@ $$(".js-random").forEach((btn) =>
     location.href = g.url;
   })
 );
+
+$("#apps").innerHTML = APPS.map((a) => `
+  <li style="--c:${a.color}">
+    <a class="app" href="/${a.slug}" data-page="${a.slug}"><img src="${icon(a)}" alt="" width="84" height="84" loading="lazy"><b>${esc(a.name)}</b><span>${esc(a.line)}</span></a>
+    <a class="btn btn-ghost btn-sm" href="${storeUrl(a, "web_hub")}">Get it on iPhone<span class="sr-only">: ${esc(a.name)}</span></a>
+  </li>`).join("");
+$("#drop-link").href = dropUrl("hub_closer");
 
 $("#year").textContent = new Date().getFullYear();
 
@@ -688,3 +696,8 @@ $("#foot-src").innerHTML = GAMES.filter((g) => g.repo !== false).map((g) => `<li
 }
 
 export { cab };
+
+// Sections are filled in above, so a link such as /#games can only land in the right place now.
+if (location.hash.length > 1) {
+  document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: "instant" });
+}
